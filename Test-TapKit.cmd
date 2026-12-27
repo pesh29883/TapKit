@@ -8,9 +8,10 @@ if not exist "%ADB%" (
     echo Android SDK platform-tools not found. Check ANDROID_HOME.
     goto failed
 )
-if exist "%USERPROFILE%\.gradle\jdks\eclipse_adoptium-21-amd64-windows.2\bin\java.exe" set "JAVA_HOME=%USERPROFILE%\.gradle\jdks\eclipse_adoptium-21-amd64-windows.2"
+if not defined JAVA_HOME if exist "%ProgramFiles%\Android\Android Studio\jbr\lib\jvm.cfg" set "JAVA_HOME=%ProgramFiles%\Android\Android Studio\jbr"
+if not defined JAVA_HOME if exist "%USERPROFILE%\.gradle\jdks\eclipse_adoptium-21-amd64-windows.2\bin\java.exe" set "JAVA_HOME=%USERPROFILE%\.gradle\jdks\eclipse_adoptium-21-amd64-windows.2"
 echo Building the local TapKit development app and running its unit tests...
-call "%~dp0gradlew.bat" --offline --console=plain :app:assembleDebug :app:testDebugUnitTest
+call "%~dp0gradlew.bat" --console=plain :app:assembleDebug :app:testDebugUnitTest
 if errorlevel 1 goto failed
 if /i "%~1"=="--build-only" exit /b 0
 echo.
@@ -24,9 +25,9 @@ if errorlevel 1 (
 echo Connected Android model
 "%ADB%" -d shell getprop ro.product.model
 if errorlevel 1 goto failed
-choice /c YN /n /m "Install the TapKit debug build on this USB device? [Y/N] "
+choice /c YN /n /m "Install or update the TapKit debug build on this USB device? [Y/N] "
 if not "%errorlevel%"=="1" exit /b 0
-"%ADB%" -d install "%~dp0app\build\outputs\apk\debug\app-debug.apk"
+"%ADB%" -d install -r "%~dp0app\build\outputs\apk\debug\app-debug.apk"
 if errorlevel 1 (
     echo Installation failed. Keep Play Protect enabled. Save the error above for diagnosis.
     goto failed
