@@ -1,35 +1,51 @@
 # TapKit
 
-Personal Android auto clicker for Android 11 and newer. The latest signed file is **TapKit-1.1.apk**. The original **TapKit.apk** and review draft refer to 1.0.
+[![Android checks](https://github.com/pesh29883/TapKit/actions/workflows/android.yml/badge.svg)](https://github.com/pesh29883/TapKit/actions/workflows/android.yml)
 
-## Set up once
+TapKit is an offline Android auto clicker written in Kotlin. Place a circle over a point, press Play, and touch the red square to stop. Use the practice pad to check your settings before switching apps.
 
-1. Copy the APK to your phone and open it to install. Open TapKit and choose **Enable TapKit → Accessibility**.
-2. On a POCO, look under **Downloaded apps → TapKit**. Enable the service and return to TapKit. The exact menus vary by HyperOS version.
-3. If Android blocks the switch, see [Google's restricted settings guide](https://support.google.com/android/answer/12623953?hl=en). Review the app and the permission before allowing restricted settings in App info. Only grant this to an APK you trust.
+**Android 11 or later** · [Latest release](https://github.com/pesh29883/TapKit/releases/latest) · [Installation guide](docs/INSTALL.md) · [Version history](CHANGELOG.md)
 
-## Try it first
+## Install or update
 
-1. Leave **Together**, **250 ms**, and **Auto-pause on touch** selected. Tap **Show controls**. Press **+** once and drag both circles into the practice pad.
-2. Press **▶**. The circles disappear and the pad should show **Most at once 2**. Press and hold a different spot on the pad. Your touch adds one contact, then the count should stay steady until you lift your finger.
-3. Touch the **red square** to stop. Switch to your intended app, drag the targets into place, and start again. Stop before navigating away. TapKit has no knowledge of which app is under the targets.
-4. Use **−** to remove the last target. Move the bar with its dotted grip. **×** closes the overlay. Positions are saved for portrait and landscape separately. Turning the screen off closes the controls. Rotating stops playback.
-5. Tap the interval to enter 50–60,000 ms. **Together** sends 1–10 simultaneous contacts per interval. **In order** sends one contact per interval and loops. **Double tap** presses and releases one point twice before moving to the next. The pause between pairs is at least 350 ms. Choose a single target to repeat at one location.
+1. **New install** — Open [Releases](https://github.com/pesh29883/TapKit/releases/latest) on your phone. Expand **Assets** and download the file ending in `.apk`. Open it and review the Android installation prompt. Keep Play Protect enabled.
+2. **Existing install** — Stay on the same signing key. If you installed a development build from a PC, use [the same PC and development setup](docs/INSTALL.md#update-a-development-installation). The public APK has a different signature.
+3. Open **TapKit → Enable TapKit**, read the disclosure and choose **Agree and open settings** if you consent. In the Android Accessibility menu, select **Downloaded apps** or **Installed apps**, find **TapKit**, and enable the service.
+4. Return to TapKit. Select **Single**, set **Timer** to 30 seconds and tap **Show controls**. Drag target 1 onto the practice pad. Tap **▶** and look for the contact count to increase.
+5. Hold a different spot on the pad. With Auto-pause on, the count should pause after your initial touch and resume when you release. Touch the red square to stop early.
 
-## Checking gestures
+If installation is blocked, see [troubleshooting](docs/INSTALL.md#troubleshooting). Google Play Protect may block a downloaded app that requests Accessibility.
 
-The red stop button counts gesture completions reported by Android. A multi-finger gesture counts as one completion. A double-tap takes two. **Paused** means TapKit is waiting for a release event. Tap the red button to stop if the message persists after release.
+## Choose a gesture
 
-The practice pad counts all initial contacts, tracks cancellations, and uses Android's gesture detector to count double-taps. The red counter cannot tell whether another app acted on a gesture. Try one target on the pad with **Double tap** to check that the double-tap count increases.
+| Mode | What happens |
+| --- | --- |
+| Single | Repeats at target 1 and hides the other saved targets. |
+| Together | Presses up to 10 points simultaneously in one gesture. |
+| In order | Taps each numbered target once and loops back to 1. |
+| Double tap | Presses and releases twice at one point, pauses, then advances. |
 
-## Touch behavior
+Intervals range from 50 to 60,000 ms. Double tap has a minimum 350 ms pause between pairs. The timer accepts 1 to 86,400 seconds, includes pauses and defaults to off. Enter 0 for no timer.
 
-Auto-pause temporarily requests Android touch exploration with full-screen [touch pass-through](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#setTouchExplorationPassthroughRegion(int,%20android.graphics.Region)). It listens for interaction start and end events without reading window contents. It skips sending new gestures while a touch is active. If another service already uses touch exploration, TapKit asks you to switch off Auto-pause.
+## Floating controls
 
-Android can [cancel a touch in progress](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#dispatchGesture(android.accessibilityservice.GestureDescription,%20android.accessibilityservice.AccessibilityService.GestureResultCallback,%20android.os.Handler)) when a gesture is dispatched. A simultaneous press or missing event can still interfere. If the test fails or touching feels different, press the red square or lock the phone. Turn off Auto-pause in TapKit and use the red square before interacting with the app. Use Play to resume. Disable TapKit in Accessibility to revoke access.
+| Control | Action |
+| --- | --- |
+| ▶ | Start at the saved targets. |
+| Red square | Stop immediately on touch. The number counts gestures completed by Android. |
+| + | Add a point. In Single mode, switch to Together and reveal saved points first. |
+| − | Remove the last visible point, keeping at least one. |
+| Dotted grip | Drag the toolbar away from your targets. |
+| × | Close the overlay. Positions are saved separately for portrait and landscape. |
 
-There is no network permission, microphone access, screen capture, or ad SDK. The app stores settings and target positions in local preferences.
+The practice pad counts contacts, simultaneous touches, cancellations and double-taps. A receiving app decides how to interpret a gesture. Android reporting a completed gesture does not establish that the other app acted on it.
 
-## Development
+## Permissions and safety
 
-Use JDK 17 or 21 and Android SDK 35. Set ANDROID_HOME to the installed SDK. Run `gradlew.bat testDebugUnitTest lintDebug assembleDebug` in PowerShell with the usual `.\` prefix. The debug build goes into `app/build/outputs/apk/debug`. The supplied personal APK uses the release build signed with this PC's Android development key. Keep the same signing key for updates. Use a separate private release key for publication.
+TapKit uses an Android Accessibility service for the overlay and gestures. Auto-pause temporarily requests touch exploration with [touch pass-through](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#setTouchExplorationPassthroughRegion(int,%20android.graphics.Region)) and listens for touch start and end events. Android can [cancel a touch in progress](https://developer.android.com/reference/android/accessibilityservice/AccessibilityService#dispatchGesture(android.accessibilityservice.GestureDescription,%20android.accessibilityservice.AccessibilityService.GestureResultCallback,%20android.os.Handler)). If touching feels different, stop playback and turn Auto-pause off.
+
+**Stop before switching apps.** TapKit presses screen coordinates and cannot tell when the content underneath changes. Avoid payment, permission and other sensitive screens. Screen-off closes the overlay. Changing between portrait and landscape stops playback.
+
+The service cannot retrieve window content. TapKit requests no network, microphone or screen capture permission. Settings and positions stay in local app storage. Disable TapKit in Accessibility to revoke access.
+
+[Build, test and release](docs/DEVELOPMENT.md) · [Source for the Java 1.1 baseline](https://github.com/pesh29883/TapKit/tree/v1.1.0)
