@@ -1,0 +1,22 @@
+apply plugin: 'com.android.application'
+
+android {
+    namespace 'local.tapkit'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'local.tapkit'
+        minSdk 30
+        targetSdk 35
+        versionCode 2
+        versionName '1.1'
+        testInstrumentationRunner 'local.tapkit.PadTestRunner'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+}

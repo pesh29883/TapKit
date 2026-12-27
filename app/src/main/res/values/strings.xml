@@ -1,0 +1,18 @@
+<resources>
+    <string name="app_name">TapKit</string>
+    <string name="pause">Auto-pause on touch</string>
+    <string name="gestures">■  %1$d</string>
+    <string name="held">■  Paused</string>
+    <string name="pair_gap">Pause between pairs</string>
+    <string name="interval_label">Tap interval</string>
+    <string name="interval">%1$d ms\u00A0\u00A0 ▾</string>
+    <string name="service_description">Shows floating controls and sends taps where you place targets. Auto-pause uses Android touch exploration during playback to detect press and release, with touches passed through to apps. TapKit does not read screen content or connect to the internet. Press the red square to stop.</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowBackground">#F4F6F0</item>
+        <item name="android:statusBarColor">#F4F6F0</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:navigationBarColor">#173632</item>
+        <item name="android:colorAccent">#08745F</item>
+    </style>
+</resources>
