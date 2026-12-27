@@ -3,9 +3,11 @@
     <string name="pause">Auto-pause on touch</string>
     <string name="gestures">■  %1$d</string>
     <string name="held">■  Paused</string>
-    <string name="pair_gap">Pause between pairs</string>
-    <string name="interval_label">Tap interval</string>
-    <string name="interval">%1$d ms\u00A0\u00A0 ▾</string>
+    <string name="gap_value">Pair gap · %1$d ms</string>
+    <string name="interval_value">Every %1$d ms</string>
+    <string name="timer_off">Timer · Off</string>
+    <string name="numeric_value">%1$d</string>
+    <string name="timer_value">Stop after %1$d s</string>
     <string name="service_description">Shows floating controls and sends taps where you place targets. Auto-pause uses Android touch exploration during playback to detect press and release, with touches passed through to apps. TapKit does not read screen content or connect to the internet. Press the red square to stop.</string>
     <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
         <item name="android:fontFamily">sans</item>

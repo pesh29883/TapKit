@@ -8,6 +8,8 @@ local.properties
 *.apk
 *.idsig
 .kotlin/
+.signing/
+dist/
 .gradle-user-home/
 Play-Protect-review.txt
 *.aab
